@@ -1,0 +1,58 @@
+# Default configuration for recommendation engine models
+
+data:
+  ratings_path: "data/sample_ratings/ratings.csv"
+  sessions_path: "data/sample_ratings/sessions.csv"
+  test_ratio: 0.2
+  split_method: "temporal"  # temporal or random
+
+collaborative:
+  user_cf:
+    k_neighbors: 20
+    min_common_items: 3
+    min_similarity: 0.0
+  item_cf:
+    k_neighbors: 20
+    min_similarity: 0.0
+  matrix_factorization:
+    n_factors: 64
+    n_epochs: 20
+    lr: 0.005
+    reg: 0.02
+    method: "als"  # als or sgd
+
+neural:
+  two_tower:
+    embedding_dim: 64
+    hidden_dims: [128, 64]
+    temperature: 0.1
+    lr: 0.001
+    epochs: 10
+    batch_size: 256
+  ann_index:
+    index_type: "flat"  # flat or ivf
+    nlist: 100
+    nprobe: 10
+    metric: "ip"  # ip (inner product) or l2
+
+session:
+  gru4rec:
+    embedding_dim: 64
+    hidden_dim: 128
+    num_layers: 1
+    dropout: 0.1
+    max_len: 50
+  trainer:
+    lr: 0.001
+    epochs: 10
+    batch_size: 64
+    loss_type: "ce"  # ce (cross-entropy) or bpr
+    weight_decay: 0.00001
+    clip_grad: 5.0
+
+evaluation:
+  k: 10
+  metrics: ["ndcg", "map", "mrr", "hit_rate", "coverage"]
+  ab_test:
+    n_bootstrap: 1000
+    alpha: 0.05
